@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essays Vault</title>
+  <link rel="stylesheet" href="essays.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../loader/loader.css" />
+  <script src="../loader/loader.js" defer></script> <!-- loader spins pre-content -->
+</head>
+<body>
+
+  <div id="loader"> <!-- loading screen -->
+    <div class="spinner-container">
+      <div class="spinner-ring outer"></div>
+      <div class="spinner-ring middle"></div>
+      <div class="spinner-ring inner"></div>
+    </div>
+  </div>
+
+  <div class="help-icon" tabindex="0" aria-label="Help">
+    ? <!-- hover/click help -->
+    <div class="help-tooltip" role="tooltip">
+      Each node is a unique essay<br>✍️📄🧠<br>Click to reveal...
+    </div>
+  </div>
+
+  <div class="index-icon" tabindex="0" aria-label="Index">
+    📇 <!-- index/cheat sheet -->
+    <div class="index-tooltip" role="tooltip">
+      Essay index<br>----------<br>01 -> Bob Dylan - contrarianism up close<br>----------<br>02 -> My thoughts on AI<br>----------<br>03 -> The toxicity of movieish sentiments<br>----------<br>04 -> Unregulated techy:<br>the biggest threat to humanity<br>----------<br>05 -> Coming soon🚧<br>----------<br>More coming soon...🏗️
+    </div>
+  </div>
+
+  <!-- Floating vault nav -->
+  <div class="vault-menu">
+    <a href="../index.html" title="Home">🏠</a>
+    <a href="ventures.html" title="Ventures">🚀</a>
+    <a href="essays.html" title="Essays" class="active">✍️</a>
+    <a href="thoughts.html" title="Thoughts">💭</a>
+    <a href="../archives/archives.html" title="Thoughts">📦</a>
+  </div>
+
+  <canvas id="vaultCanvas"></canvas> <!-- essay swirl/canvas animation -->
+
+  <div id="ventureOverlay" class="hidden"> <!-- overlay for essay text -->
+    <div class="overlay-content">
+      <button class="close-btn">×</button>
+      <div id="ventureDetails">Loading...</div>
+    </div>
+  </div>
+
+  <script src="essays.js"></script> <!-- handles canvas + overlay logic -->
+</body>
+</html>

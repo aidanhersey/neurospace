@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding for the document -->
+  <meta charset="UTF-8" />
+  <!-- Responsive viewport meta for mobile scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page title shown in browser tab -->
+  <title>Ventures Vault</title>
+  <!-- Link to external CSS specific to this page -->
+  <link rel="stylesheet" href="ventures.css" />
+
+  <!-- Import custom fonts from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Loader styles and script for the spinner shown while loading -->
+  <link rel="stylesheet" href="../loader/loader.css" />
+  <script src="../loader/loader.js" defer></script>
+</head>
+<body>
+
+  <!-- Loader spinner container displayed while the page or data loads -->
+  <div id="loader">
+    <div class="spinner-container">
+      <div class="spinner-ring outer"></div>
+      <div class="spinner-ring middle"></div>
+      <div class="spinner-ring inner"></div>
+    </div>
+  </div>
+
+  <!-- Help icon with tooltip to explain node meaning -->
+  <div class="help-icon" tabindex="0" aria-label="Help">
+    ?
+    <div class="help-tooltip" role="tooltip">
+      Each node is a unique project idea<br>🚀🧪💡<br>Click to reveal...
+    </div>
+  </div>
+
+  <!-- Index icon with tooltip listing project index -->
+  <div class="index-icon" tabindex="0" aria-label="Index">
+    📇 
+    <div class="index-tooltip" role="tooltip">
+      Project index<br>----------<br>01 -> Talky - the pursuit of truth<br>----------<br>02 -> Busky - live music's redemption<br>----------<br>03 -> “Burn the boats” productivity app<br>----------<br>04 -> Urine toilet testing<br>----------<br>05 -> Digital therapy plus<br>----------<br>More coming soon...🏗️
+    </div>
+  </div>
+
+  <!-- Floating navigation menu for vault sections -->
+  <div class="vault-menu">
+    <a href="../index.html" title="Home">🏠</a>
+    <a href="ventures.html" title="Ventures" class="active">🚀</a>
+    <a href="essays.html" title="Essays">✍️</a>
+    <a href="thoughts.html" title="Thoughts">💭</a>
+    <a href="../archives/archives.html" title="Thoughts">📦</a>
+  </div>
+
+  <!-- Canvas element where dots/nodes will be drawn and animated -->
+  <canvas id="vaultCanvas"></canvas>
+
+  <!-- Overlay modal that displays detailed information when a node is clicked -->
+  <div id="ventureOverlay" class="hidden">
+    <div class="overlay-content">
+      <!-- Button to close the overlay -->
+      <button class="close-btn">×</button>
+      <!-- Container where the project details are dynamically loaded -->
+      <div id="ventureDetails">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Link to the JavaScript file controlling the interactive vault -->
+  <script src="ventures.js"></script>
+  
+</body>
+</html>

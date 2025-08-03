@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aidan's Neurospace</title>
+  
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="assets/style.css" />
+  
+  <!-- Google Fonts: Inter & EB Garamond -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=EB+Garamond&display=swap" rel="stylesheet">
+
+  <!-- Loader styles -->
+  <link rel="stylesheet" href="loader/loader.css" />
+  
+  <!-- Loader script, deferred -->
+  <script src="loader/loader.js" defer></script>
+</head>
+<body>
+  
+  <!-- Page loading spinner -->
+  <div id="loader">
+    <div class="spinner-container">
+      <div class="spinner-ring outer"></div>
+      <div class="spinner-ring middle"></div>
+      <div class="spinner-ring inner"></div>
+    </div>
+  </div>
+
+  <!-- Header section with site title and navigation -->
+  <header>
+    <h1>Aidan’s Neurospace</h1>
+    <nav>
+      <a href="vault/ventures.html">Projects</a>
+      <a href="vault/essays.html">Essays</a>
+      <a href="vault/thoughts.html">Thoughts</a>
+      <a href="archives/archives.html">Archives</a> <!-- No 'me' page created yet - revisit -->
+    </nav>
+
+    <!-- Container for swirl animation canvas -->
+    <div class="swirl-container">
+      <canvas id="swirlCanvas"></canvas>
+    </div>
+  </header>
+
+  <!-- Main content area with clickable sections -->
+  <main>
+    <a href="vault/ventures.html" style="text-decoration: none">
+      <section id="ventures" class="card-section">
+        <h2>🚀 Projects</h2>
+      </section>
+    </a>
+
+    <a href="vault/essays.html" style="text-decoration: none">
+      <section id="essays" class="card-section">
+        <h2>✍️ Essays</h2>
+      </section>
+    </a>
+
+    <a href="vault/thoughts.html" style="text-decoration: none">
+      <section id="thoughts" class="card-section">
+        <h2>💭 Thoughts</h2>
+      </section>
+    </a>
+
+    <a href="archives/archives.html" style="text-decoration: none">
+      <section id="me" class="card-section">
+        <h2>📚 Archives</h2>
+      </section>
+    </a>
+  </main>
+
+  <!-- Loader script repeated? (Consider removing duplicate) -->
+  <script src="loader/loader.js" defer></script>
+  
+  <!-- Main JavaScript file -->
+  <script src="assets/script.js"></script>
+
+</body>
+</html>

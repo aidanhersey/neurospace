@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thoughts Vault</title>
+  
+  <!-- Stylesheet specific to thoughts vault -->
+  <link rel="stylesheet" href="thoughts.css" />
+
+  <!-- Fonts for styling text and monospace code -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Loader styles and script, deferred to load after HTML -->
+  <link rel="stylesheet" href="../loader/loader.css" />
+  <script src="../loader/loader.js" defer></script>
+
+</head>
+<body>
+
+  <!-- Loader overlay shown while page is loading -->
+  <div id="loader">
+    <div class="spinner-container">
+      <div class="spinner-ring outer"></div>
+      <div class="spinner-ring middle"></div>
+      <div class="spinner-ring inner"></div>
+    </div>
+  </div>
+
+  <!-- Help icon with tooltip for user guidance -->
+  <div class="help-icon" tabindex="0" aria-label="Help">
+    ?
+    <div class="help-tooltip" role="tooltip">
+      Each node is a unique thought<br>💭🌀👁️<br>Click to reveal...
+    </div>
+  </div>
+
+  <!-- Index icon with tooltip showing the thought index list -->
+  <div class="index-icon" tabindex="0" aria-label="Index">
+    📇 
+    <div class="index-tooltip" role="tooltip">
+      Thought index<br>----------<br>01 -> A question of gratitude<br>----------<br>02 -> Ironics of thinking about thoughts<br>----------<br>03 -> My take on integrity<br>----------<br>04 -> The intrigue of building underground<br>----------<br>05 -> A world without traffic lights?<br>----------<br>06 -> The currencies of progress<br>----------<br>07 -> Why I love boxing<br>----------<br>08 -> Why I love movies<br>----------<br>09 -> Why I hate movies<br>----------<br>10 -> Coming soon🚧<br>----------<br>More coming soon...🏗️
+    </div>
+  </div>
+
+  <!-- Floating menu for quick navigation between vault sections -->
+  <div class="vault-menu">
+    <a href="../index.html" title="Home">🏠</a>
+    <a href="ventures.html" title="Ventures">🚀</a>
+    <a href="essays.html" title="Essays">✍️</a>
+    <a href="thoughts.html" title="Thoughts" class="active">💭</a>
+    <a href="../archives/archives.html" title="Thoughts">📦</a>
+  </div>
+
+  <!-- Canvas element for rendering interactive vault visual -->
+  <canvas id="vaultCanvas"></canvas>
+
+  <!-- Overlay for showing detailed information about selected thought -->
+  <div id="ventureOverlay" class="hidden">
+    <div class="overlay-content">
+      <!-- Button to close the overlay -->
+      <button class="close-btn">×</button>
+      <!-- Container where thought details load dynamically -->
+      <div id="ventureDetails">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Main script controlling canvas animation and interaction -->
+  <script src="thoughts.js"></script>
+  
+</body>
+</html>

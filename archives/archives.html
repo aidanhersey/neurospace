@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archives</title>
+  <link rel="stylesheet" href="archives.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=EB+Garamond&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../loader/loader.css" />
+  <script src="../loader/loader.js" defer></script> <!-- handles pre-load spinner -->
+</head>
+<body>
+  <div id="loader"><!-- loading animation -->
+    <div class="spinner-container">
+      <div class="spinner-ring outer"></div>
+      <div class="spinner-ring middle"></div>
+      <div class="spinner-ring inner"></div>
+    </div>
+  </div>
+
+  <header>
+    <h1>Aidan’s Neurospace</h1>
+    <nav> <!-- top nav to vault sections -->
+      <a href="../vault/ventures.html">Projects</a>
+      <a href="../vault/essays.html">Essays</a>
+      <a href="../vault/thoughts.html">Thoughts</a>
+      <a href="../archives.html">Archives</a>
+    </nav>
+    <div class="swirl-container">
+      <canvas id="swirlCanvas"></canvas><!-- animated vault swirl -->
+    </div>
+  </header>
+
+  <main>
+    <section class="card-section">
+      <h2>👥 “Me” Corner – Brain Archive</h2>
+      <p>My library for interests and reflections</p>
+    </section>
+
+    <section class="card-section" id="movies">
+      <h2>🎥 Movies</h2>
+      <div class="grid"></div><!-- populated dynamically -->
+    </section>
+
+    <section class="card-section" id="books">
+      <h2>📚 Bookshelf</h2>
+      <div class="grid"></div>
+    </section>
+
+    <section class="card-section" id="music">
+      <h2>🎧 Music</h2>
+      <div class="grid"></div>
+    </section>
+
+    <section class="card-section" id="places">
+      <h2>🌍 Places</h2>
+      <div class="grid"></div>
+    </section>
+
+    <section class="card-section" id="entries">
+      <h2>📕 Journal Entries</h2>
+      <div class="grid"></div>
+    </section>
+
+    <section class="card-section" id="piano">
+      <h2>🎹 Repertoire</h2>
+      <div class="grid"></div>
+    </section>
+
+    <div id="overlay" class="hidden"><!-- pops up when item click -->
+  <div class="overlay-content">
+    <button id="overlay-close" aria-label="Close overlay">×</button>
+    <div id="overlay-text"></div>
+  </div>
+</div>
+
+  </main>
+
+  <script src="../assets/script.js"></script><!-- handles swirl + shared fx -->
+  <script src="archives.js" defer></script> <!-- fills archive content -->
+</body>
+</body>
+</html>

@@ -1,0 +1,290 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #fdfdfd; 
+    overflow: hidden; 
+    color: #1a1a1a; 
+    font-family: 'Inter', sans-serif; 
+  }
+
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+
+.vault-menu {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 1000;
+}
+
+.vault-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: #fafafa; /* ultra light */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* subtle lift */
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: #555; /* clean mid-tone grey */
+  transition: transform 0.2s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vault-menu a:hover {
+  transform: scale(1.1);
+  color: #222;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.vault-menu a.active {
+  color: #484848; /* nice rich blue */
+  font-weight: bold;
+  transform: scale(1.22);
+  background-color: #eef2ff; /* soft blue glow background */
+  box-shadow:
+    0 0 8px rgba(29, 78, 216, 0.25),
+    0 4px 16px rgba(29, 78, 216, 0.2); /* extra glow */
+}
+
+.help-icon {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  background: #2c6bed;
+  color: white;
+  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: help;
+  font-size: 18px;
+  user-select: none;
+  box-shadow: 0 3px 10px rgba(44, 107, 237, 0.6);
+  transition: background-color 0.3s ease;
+  z-index: 3000;
+}
+
+.help-icon:hover,
+.help-icon:focus {
+  background: #1a4fc0;
+  outline: none;
+}
+
+.help-tooltip {
+  position: absolute;
+  top: 130%;
+  left: 100%;
+  transform: translateX(10px);
+  background: rgba(44, 107, 237, 0.95);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  max-width: 240px;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(44, 107, 237, 0.7);
+  z-index: 3001;
+}
+
+.help-icon:hover .help-tooltip,
+.help-icon:focus .help-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+#ventureOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  backdrop-filter: blur(14px);
+  background: rgba(10, 10, 25, 0.88);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+#ventureOverlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-content {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(113, 119, 119, 0.1); 
+  padding: 3rem;
+  border-radius: 1.25rem;
+  width: 100%;
+  max-width: 960px;
+  max-height: 95vh;
+  overflow-y: auto;
+  color: #c6ebff;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 0 60px rgba(0, 255, 255, 0.08);
+  position: relative;
+}
+
+.venture-header h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+  color: #ecf9ff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+.venture-body p {
+  line-height: 1.65;
+  font-size: 1rem;
+  color: #d3f0ff;
+  margin-bottom: 2rem;
+  white-space: pre-line;
+}
+
+.images-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.venture-image {
+  flex: 1 1 45%;
+  max-width: 20%; /* img size */
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 255, 255, 0.12);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.venture-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 18px 40px rgba(0, 255, 255, 0.2);
+}
+
+.venture-footer {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+#venturePdfBtn {
+  background-color: #1d4ed8; 
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.5);
+  transition: background-color 0.3s ease;
+}
+
+#venturePdfBtn:hover {
+  background-color: #2563eb;
+}
+
+.index-icon {
+  position: fixed;
+  top: 30px;
+  left: 70px; /* 40px to the right of .help-icon*/
+  background: #2c6bed;
+  color: white;
+  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: default;
+  font-size: 18px;
+  user-select: none;
+  box-shadow: 0 3px 10px rgba(44, 107, 237, 0.6);
+  transition: background-color 0.3s ease;
+  z-index: 3000;
+}
+
+.index-icon:hover,
+.index-icon:focus {
+  background: #1a4fc0;
+  outline: none;
+}
+
+.index-tooltip {
+  position: absolute;
+  top: 130%;
+  left: 100%;
+  transform: translateX(10px);
+  background: rgba(44, 107, 237, 0.95);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  max-width: 240px;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(44, 107, 237, 0.7);
+  z-index: 3001;
+}
+
+.index-icon:hover .index-tooltip,
+.index-icon:focus .index-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #ffffff; 
+  transition: color 0.3s ease;
+  padding: 0;
+  user-select: none;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+.close-btn:hover {
+  color: #007BFF; /* subtle blue highlight on hover */
+}
+
+.close-btn:focus {
+  outline: 2px solid #007BFF;
+  outline-offset: 2px;
+}
+
+
